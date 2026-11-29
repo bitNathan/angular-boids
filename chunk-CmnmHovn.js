@@ -1,1 +1,0 @@
-import{n as be}from"./main-XJAUZK2C.js";export{be as CanvasRenderer};
