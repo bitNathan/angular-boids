@@ -1,5 +1,5 @@
 div.item {
-  background-color: var(--theme-light-surface);
+  background-color: var(--surface);
   border-radius: 15px;
   text-align: center;
 }
@@ -14,6 +14,12 @@ div.column-box {
   }
 }
 
-h1 h2 h3 h4 h5 h6 p {
-  color: var(--theme-light-text);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  color: var(--text);
 }

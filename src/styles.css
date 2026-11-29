@@ -20,35 +20,26 @@
   --theme-dark-on-primary: #102033;
 }
 
+/* The header toggles .dark-mode on <body> only. Components read these
+   variables, so anything rendered later (landing page, sim canvas) picks up
+   the current theme too. */
 body {
-  background-color: var(--theme-light-bg);
+  --bg: var(--theme-light-bg);
+  --surface: var(--theme-light-surface);
+  --text: var(--theme-light-text);
+  --button-bg: var(--theme-light-primary);
+  --button-hover-bg: var(--theme-light-on-primary);
+  --canvas-bg: var(--theme-light-bg);
+
+  background-color: var(--bg);
+  color: var(--text);
 }
 
-/* TODO  adjust dark mode class application syntax? seems sketchy */
 body.dark-mode {
-  background-color: var(--theme-dark-bg);
-}
-
-div > div.item.dark-mode {
-  background-color: var(--theme-dark-secondary);
-}
-
-p.dark-mode {
-  color: var(--theme-dark-text);
-}
-
-div > p.dark-mode {
-  color: var(--theme-dark-text);
-}
-
-div > h1.dark-mode {
-  color: var(--theme-dark-text);
-}
-
-button.toggle_button.dark-mode {
-  background-color: var(--theme-dark-primary);
-}
-
-button.toggle_button.dark-mode:hover {
-  background-color: var(--theme-dark-on-primary);
+  --bg: var(--theme-dark-bg);
+  --surface: var(--theme-dark-secondary);
+  --text: var(--theme-dark-text);
+  --button-bg: var(--theme-dark-primary);
+  --button-hover-bg: var(--theme-dark-on-primary);
+  --canvas-bg: var(--theme-dark-muted);
 }
