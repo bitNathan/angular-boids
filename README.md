@@ -11,14 +11,14 @@ npm start          # dev server at http://localhost:4200
 
 ## Scripts
 
-| Command         | What it does                         |
-| --------------- | ------------------------------------ |
-| `npm start`     | Dev server with live reload          |
-| `npm run build` | Production build into `dist/boids/`  |
-| `npm test`      | Unit tests (Vitest) with coverage    |
-| `npm run lint`  | ESLint                               |
-| `npm run e2e`   | End-to-end tests (Playwright)        |
-| `npm run format`| Format code with Prettier            |
+| Command          | What it does                        |
+| ---------------- | ----------------------------------- |
+| `npm start`      | Dev server with live reload         |
+| `npm run build`  | Production build into `dist/boids/` |
+| `npm test`       | Unit tests (Vitest) with coverage   |
+| `npm run lint`   | ESLint                              |
+| `npm run e2e`    | End-to-end tests (Playwright)       |
+| `npm run format` | Format code with Prettier           |
 
 ## Testing & CI
 

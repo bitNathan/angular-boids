@@ -1,5 +1,5 @@
 import { Injectable, NgZone, inject } from '@angular/core';
-import {Application, Assets, Ticker} from 'pixi.js'
+import { Application, Assets, Ticker } from 'pixi.js';
 
 @Injectable({
   providedIn: 'root',
@@ -11,9 +11,9 @@ export class PixiBoid {
 
   private ngZone = inject(NgZone);
 
-  async getApp(canvas: HTMLCanvasElement){
+  async getApp(canvas: HTMLCanvasElement) {
     // return app if present
-    if (this.app){
+    if (this.app) {
       this.app.renderer.resize(canvas.width, canvas.height);
       (this.app.renderer as unknown as { view: HTMLCanvasElement }).view = canvas;
       return this.app;
@@ -24,8 +24,8 @@ export class PixiBoid {
       this.app = new Application();
 
       // TODO reset bg color when header button is pressed
-      let bg_color = "#fff9ee"
-      if (document.body.classList.contains('dark-mode')) bg_color = "#92a7c5"
+      let bg_color = '#fff9ee';
+      if (document.body.classList.contains('dark-mode')) bg_color = '#92a7c5';
 
       await this.app.init({
         canvas,
@@ -46,8 +46,8 @@ export class PixiBoid {
     this.app?.ticker.remove(fn);
   }
 
-  destroyApp(){
-    if (this.app){
+  destroyApp() {
+    if (this.app) {
       this.app.destroy(true);
       this.app = null;
     }

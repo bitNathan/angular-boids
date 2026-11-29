@@ -2,10 +2,9 @@ div.item {
   background-color: var(--theme-light-surface);
   border-radius: 15px;
   text-align: center;
-
 }
 
-div.column-box{
+div.column-box {
   display: flex;
   justify-content: space-between;
   gap: 2rem;
