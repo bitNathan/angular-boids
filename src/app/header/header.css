@@ -5,28 +5,54 @@ h1 {
 .header-div {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
+/* same width as the logo, so the title stays centred */
 div.button_group {
   display: flex;
   width: 75px;
-  gap: 0.5rem;
-  align-items: center;
+  gap: 0.25rem;
   justify-content: flex-end;
 }
 
-.toggle_button {
-  width: 100%;
-  height: 80%;
-  border-radius: 8px;
+/* 36px is a comfortable touch target and fits two beside a 75px logo */
+.icon_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon_button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon_button svg.play-icon {
+  fill: currentColor;
+}
+
+.icon_button:hover {
   background-color: var(--button-bg);
   color: var(--button-text);
 }
 
-/* hover swaps the button's colours */
-button.toggle_button:hover {
-  background-color: var(--button-text);
-  color: var(--button-bg);
+.icon_button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
 }
 
 img#logo {

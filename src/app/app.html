@@ -1,4 +1,4 @@
-<app-header (toggle_boids)="toggle_show_boids()"></app-header>
+<app-header [showing_boids]="show_boids" (toggle_boids)="toggle_show_boids()"></app-header>
 
 <!-- show boids or landing depending on toggle status -->
 @if (show_boids) {

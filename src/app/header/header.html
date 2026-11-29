@@ -2,9 +2,47 @@
   <img id="logo" src="boid-logo.png" alt="Boids logo" />
   <h1>Boids</h1>
   <div class="button_group">
-    <button class="toggle_button" (click)="toggle_show_boids()">Toggle Sim</button>
-    <!-- TODO dark mode toggle icon, not button-->
-    <button class="toggle_button" (click)="toggle_dark()">Dark Mode</button>
+    <!-- the labels stay the same and aria-pressed carries the state; the icon and title show what a click does -->
+    <button
+      class="icon_button"
+      type="button"
+      aria-label="Toggle Sim"
+      [attr.aria-pressed]="showing_boids()"
+      [title]="showing_boids() ? 'Back to the info page' : 'Show the simulation'"
+      (click)="toggle_show_boids()"
+    >
+      @if (showing_boids()) {
+        <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11l9-8 9 8" />
+          <path d="M5 10v10h5v-6h4v6h5V10" />
+        </svg>
+      } @else {
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      }
+    </button>
+    <button
+      class="icon_button"
+      type="button"
+      aria-label="Dark Mode"
+      [attr.aria-pressed]="dark()"
+      [title]="dark() ? 'Switch to light mode' : 'Switch to dark mode'"
+      (click)="toggle_dark()"
+    >
+      @if (dark()) {
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          />
+        </svg>
+      } @else {
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+      }
+    </button>
   </div>
 </div>
 <hr />
