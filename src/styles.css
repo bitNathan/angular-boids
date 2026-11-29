@@ -8,7 +8,7 @@
   --theme-light-accent: #247ba0;
   --theme-light-border: #dbe7cb;
   --theme-light-on-primary: #102033;
-  
+
   --theme-dark-bg: #07111f;
   --theme-dark-surface: #10203b;
   --theme-dark-text: #edf4ff;
@@ -29,7 +29,7 @@ body.dark-mode {
   background-color: var(--theme-dark-bg);
 }
 
-div>div.item.dark-mode {
+div > div.item.dark-mode {
   background-color: var(--theme-dark-secondary);
 }
 
@@ -37,11 +37,11 @@ p.dark-mode {
   color: var(--theme-dark-text);
 }
 
-div>p.dark-mode {
+div > p.dark-mode {
   color: var(--theme-dark-text);
 }
 
-div>h1.dark-mode {
+div > h1.dark-mode {
   color: var(--theme-dark-text);
 }
 
