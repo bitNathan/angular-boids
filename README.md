@@ -29,7 +29,7 @@ npm start          # dev server at http://localhost:4200
 
 ## Contributing
 
-This is a personal hobby project, but issues and PRs are welcome. Please make sure `npm run lint`, `npm run format:check`, `npm test` and `npm run e2e` pass.
+This is a personal hobby project, but issues and PRs are welcome
 
 ## License
 
