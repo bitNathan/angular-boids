@@ -19,8 +19,10 @@ test.describe('Boids app', () => {
   test('toggle sim swaps landing for the simulation canvas and back', async ({ page }) => {
     const toggle = page.getByRole('button', { name: 'Toggle Sim' });
 
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await toggle.click();
     await expect(page.locator('app-landing')).toHaveCount(0);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     const canvas = page.locator('app-boid-sim canvas');
     await expect(canvas).toBeVisible();
     const box = await canvas.boundingBox();
@@ -50,8 +52,10 @@ test.describe('Boids app', () => {
 
   test('dark mode button toggles the dark-mode class', async ({ page }) => {
     const darkBtn = page.getByRole('button', { name: 'Dark Mode' });
+    await expect(darkBtn).toHaveAttribute('aria-pressed', 'false');
     await darkBtn.click();
     await expect(page.locator('body')).toHaveClass(/dark-mode/);
+    await expect(darkBtn).toHaveAttribute('aria-pressed', 'true');
     await darkBtn.click();
     await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
   });
@@ -102,13 +106,31 @@ test.describe('Boids app', () => {
     const darkBtn = page.getByRole('button', { name: 'Dark Mode' });
     await darkBtn.click();
 
-    // check the other button: the mouse is still hovering the one just clicked
-    await expect(page.getByRole('button', { name: 'Toggle Sim' })).toHaveCSS(
-      'color',
-      dark.buttonText,
-    );
+    // icons use the text colour, and the primary colours while hovered
+    // (the mouse is still on the button just clicked)
+    await expect(page.getByRole('button', { name: 'Toggle Sim' })).toHaveCSS('color', dark.text);
+    await expect(darkBtn).toHaveCSS('color', dark.buttonText);
     await expect(page.locator('app-footer a').first()).toHaveCSS('color', dark.link);
     await expect(page.locator('app-landing .item p').first()).toHaveCSS('color', dark.text);
     await expect(page.locator('app-landing .item a').first()).toHaveCSS('color', dark.link);
   });
+
+  for (const width of [1280, 375, 320]) {
+    test(`header fits and stays centred at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      const title = await page.getByRole('heading', { level: 1 }).boundingBox();
+      const header = await page.locator('.header-div').boundingBox();
+      expect(title && header).toBeTruthy();
+      const titleMid = title!.x + title!.width / 2;
+      const headerMid = header!.x + header!.width / 2;
+      expect(Math.abs(titleMid - headerMid)).toBeLessThan(2);
+
+      for (const name of ['Toggle Sim', 'Dark Mode']) {
+        const box = await page.getByRole('button', { name }).boundingBox();
+        expect(box!.width).toBeGreaterThanOrEqual(44);
+        expect(box!.height).toBeGreaterThanOrEqual(44);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+      }
+    });
+  }
 });
