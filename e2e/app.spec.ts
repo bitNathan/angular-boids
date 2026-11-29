@@ -58,7 +58,14 @@ test.describe('Boids app', () => {
 
   // colours from src/styles.css
   const light = { bg: 'rgb(255, 249, 238)', surface: 'rgb(255, 255, 255)' };
-  const dark = { canvas: 'rgb(146, 167, 197)', surface: 'rgb(104, 217, 232)' };
+  const dark = {
+    canvas: 'rgb(146, 167, 197)',
+    surface: 'rgb(104, 217, 232)',
+    link: 'rgb(255, 209, 102)',
+    surfaceText: 'rgb(27, 35, 24)',
+    surfaceLink: 'rgb(16, 32, 59)',
+    buttonText: 'rgb(16, 32, 51)',
+  };
 
   test('dark mode applies to the sim canvas while it is showing', async ({ page }) => {
     await page.getByRole('button', { name: 'Toggle Sim' }).click();
@@ -90,5 +97,19 @@ test.describe('Boids app', () => {
     for (const item of await page.locator('app-landing .item').all()) {
       await expect(item).toHaveCSS('background-color', light.surface);
     }
+  });
+
+  test('dark mode keeps text, links and buttons readable', async ({ page }) => {
+    const darkBtn = page.getByRole('button', { name: 'Dark Mode' });
+    await darkBtn.click();
+
+    // check the other button: the mouse is still hovering the one just clicked
+    await expect(page.getByRole('button', { name: 'Toggle Sim' })).toHaveCSS(
+      'color',
+      dark.buttonText,
+    );
+    await expect(page.locator('app-footer a').first()).toHaveCSS('color', dark.link);
+    await expect(page.locator('app-landing .item p').first()).toHaveCSS('color', dark.surfaceText);
+    await expect(page.locator('app-landing .item a').first()).toHaveCSS('color', dark.surfaceLink);
   });
 });
