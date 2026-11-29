@@ -1,11 +1,9 @@
-import { Component, ElementRef, AfterViewInit, ViewChild, OnDestroy } from '@angular/core';
+import { Component, ElementRef, AfterViewInit, ViewChild, OnDestroy, inject } from '@angular/core';
 import {PixiBoid} from '../pixi-boid';
 import {Boid} from '../boid';
-import {Application} from 'pixi.js'
+import {Application, Ticker} from 'pixi.js'
 
 const two_pi = Math.PI * 2;
-const turn_rate_factor = 1 / 1000;
-const turn_rate_offset = two_pi * (turn_rate_factor / 2)
 
 @Component({
   selector: 'app-boid-sim',
@@ -14,12 +12,12 @@ const turn_rate_offset = two_pi * (turn_rate_factor / 2)
   templateUrl: './boid-sim.html',
   styleUrl: './boid-sim.css',
 })
-export class BoidSim {
+export class BoidSim implements AfterViewInit, OnDestroy {
   // only contains canvas element and manages boid service
   private app: Application | null = null;
   @ViewChild('pixiCanvas',
     { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
-  constructor(private pixi: PixiBoid) {}
+  private pixi = inject(PixiBoid);
 
   // get pixi-boid service on load
   async ngAfterViewInit() {
@@ -49,8 +47,7 @@ export class BoidSim {
     });
 
     // add boid updates to ticker
-    // TODO pixi ticker object typing
-    const update_all = (ticker: any) => {
+    const update_all = (ticker: Ticker) => {
       boids.forEach(b => b.update(
         ticker.deltaTime,
         -buffer,

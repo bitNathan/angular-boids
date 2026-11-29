@@ -37,7 +37,7 @@ export class Boid {
     this.acceleration_y = Math.random() - 0.5;
   }
 
-  update(delta_t: number, min_height: number, max_height: number, min_width: number, max_width: number, boids: Array<Boid>){
+  update(delta_t: number, min_height: number, max_height: number, min_width: number, max_width: number, boids: Boid[]){
     this.sprite.x += this.speed_x * delta_t;
     this.sprite.y += this.speed_y * delta_t;
 

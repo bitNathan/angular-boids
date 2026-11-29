@@ -1,7 +1,9 @@
 <app-header (toggle_boids)="toggle_show_boids()"></app-header>
 
 <!-- show boids or landing depending on toggle status -->
-<app-boid-sim *ngIf="show_boids"></app-boid-sim>
-
-<app-landing *ngIf="!show_boids"></app-landing>
+@if (show_boids) {
+  <app-boid-sim></app-boid-sim>
+} @else {
+  <app-landing></app-landing>
+}
 <app-footer></app-footer>
