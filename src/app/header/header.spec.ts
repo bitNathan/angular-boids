@@ -39,4 +39,33 @@ describe('Header', () => {
     component.toggle_show_boids();
     expect(emitted).toHaveBeenCalledTimes(1);
   });
+
+  const button = (name: string) =>
+    (fixture.nativeElement as HTMLElement).querySelector(
+      `button[aria-label="${name}"]`,
+    ) as HTMLButtonElement;
+
+  it('shows a moon in light mode and a sun in dark mode', async () => {
+    const dark = button('Dark Mode');
+    expect(dark.querySelector('.moon-icon')).not.toBeNull();
+    expect(dark.getAttribute('aria-pressed')).toBe('false');
+
+    dark.click();
+    await fixture.whenStable();
+    expect(dark.querySelector('.sun-icon')).not.toBeNull();
+    expect(dark.getAttribute('aria-pressed')).toBe('true');
+    expect(dark.title).toBe('Switch to light mode');
+  });
+
+  it('shows play on the landing page and home while the sim is showing', async () => {
+    const sim = button('Toggle Sim');
+    expect(sim.querySelector('.play-icon')).not.toBeNull();
+    expect(sim.getAttribute('aria-pressed')).toBe('false');
+
+    fixture.componentRef.setInput('showing_boids', true);
+    await fixture.whenStable();
+    expect(sim.querySelector('.home-icon')).not.toBeNull();
+    expect(sim.getAttribute('aria-pressed')).toBe('true');
+    expect(sim.title).toBe('Back to the info page');
+  });
 });
