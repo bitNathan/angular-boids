@@ -1,6 +1,19 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  color: var(--text);
+}
+
 div.item {
   background-color: var(--surface);
+  /* the card is close to the page colour in both themes, so outline it */
+  border: 1px solid var(--border);
   border-radius: 15px;
+  padding: 0.5rem 1rem;
   text-align: center;
 }
 
@@ -12,14 +25,4 @@ div.column-box {
   @media screen and (max-width: 500px) {
     flex-direction: column;
   }
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p {
-  color: var(--text);
 }

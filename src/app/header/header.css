@@ -20,19 +20,16 @@ div.button_group {
   height: 80%;
   border-radius: 8px;
   background-color: var(--button-bg);
-  color: var(--text);
+  color: var(--button-text);
 }
 
+/* hover swaps the button's colours */
 button.toggle_button:hover {
-  background-color: var(--button-hover-bg);
-  color: var(--theme-light-primary);
+  background-color: var(--button-text);
+  color: var(--button-bg);
 }
 
 img#logo {
   width: 75px;
   height: 75px;
-}
-
-hr {
-  color: var(--theme-light-accent);
 }
