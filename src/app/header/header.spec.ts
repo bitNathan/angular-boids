@@ -69,3 +69,66 @@ describe('Header', () => {
     expect(sim.title).toBe('Back to the info page');
   });
 });
+
+describe('Header OS theme preference', () => {
+  // stand-in for the (prefers-color-scheme: dark) media query
+  let listeners: ((e: MediaQueryListEvent) => void)[];
+  const osChanges = (dark: boolean) =>
+    listeners.forEach((fn) => fn({ matches: dark } as MediaQueryListEvent));
+
+  const create = async () => {
+    const fixture = TestBed.createComponent(Header);
+    await fixture.whenStable();
+    return fixture;
+  };
+
+  beforeEach(() => {
+    listeners = [];
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      media: query,
+      addEventListener: (_: string, fn: (e: MediaQueryListEvent) => void) => listeners.push(fn),
+      removeEventListener: (_: string, fn: (e: MediaQueryListEvent) => void) =>
+        (listeners = listeners.filter((l) => l !== fn)),
+    }));
+    TestBed.configureTestingModule({ imports: [Header] });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    document.body.classList.remove('dark-mode');
+  });
+
+  it('starts in dark mode when the page already applied the OS preference', async () => {
+    document.body.classList.add('dark-mode');
+    const fixture = await create();
+    expect(fixture.componentInstance.dark()).toBe(true);
+  });
+
+  it('follows OS theme changes', async () => {
+    const fixture = await create();
+
+    osChanges(true);
+    expect(document.body.classList).toContain('dark-mode');
+    expect(fixture.componentInstance.dark()).toBe(true);
+
+    osChanges(false);
+    expect(document.body.classList).not.toContain('dark-mode');
+    expect(fixture.componentInstance.dark()).toBe(false);
+  });
+
+  it('stops following the OS once the user picks a theme', async () => {
+    const fixture = await create();
+    fixture.componentInstance.toggle_dark();
+
+    osChanges(false);
+    expect(document.body.classList).toContain('dark-mode');
+    expect(fixture.componentInstance.dark()).toBe(true);
+  });
+
+  it('stops listening when destroyed', async () => {
+    const fixture = await create();
+    expect(listeners).toHaveLength(1);
+    fixture.destroy();
+    expect(listeners).toHaveLength(0);
+  });
+});

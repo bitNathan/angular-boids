@@ -140,3 +140,63 @@ test.describe('Boids app', () => {
     });
   }
 });
+
+test.describe('OS theme preference', () => {
+  test.describe('dark OS', () => {
+    test.use({ colorScheme: 'dark' });
+
+    test('starts in dark mode', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('body')).toHaveClass(/dark-mode/);
+      await expect(page.getByRole('button', { name: 'Dark Mode' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+    });
+
+    test('applies dark mode before the app loads (no light flash)', async ({ page }) => {
+      // block the app bundle, so only index.html can have set the class
+      await page.route(/main.*\.js$/, (route) => route.abort());
+      await page.goto('/');
+      await expect(page.locator('body')).toHaveClass(/dark-mode/);
+      await expect(page.locator('app-root')).toBeEmpty();
+    });
+
+    test('the button still switches to light mode', async ({ page }) => {
+      await page.goto('/');
+      await page.getByRole('button', { name: 'Dark Mode' }).click();
+      await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
+    });
+  });
+
+  test.describe('light OS', () => {
+    test.use({ colorScheme: 'light' });
+
+    test('starts in light mode', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('app-header button').first()).toBeVisible();
+      await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
+    });
+
+    test('follows the OS when it switches theme', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('app-header button').first()).toBeVisible();
+
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await expect(page.locator('body')).toHaveClass(/dark-mode/);
+
+      await page.emulateMedia({ colorScheme: 'light' });
+      await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
+    });
+
+    test('stops following the OS once the user picks a theme', async ({ page }) => {
+      await page.goto('/');
+      await page.getByRole('button', { name: 'Dark Mode' }).click();
+      await expect(page.locator('body')).toHaveClass(/dark-mode/);
+
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await page.emulateMedia({ colorScheme: 'light' });
+      await expect(page.locator('body')).toHaveClass(/dark-mode/);
+    });
+  });
+});

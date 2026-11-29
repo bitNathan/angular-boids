@@ -8,6 +8,12 @@
     <link rel="icon" type="image/x-icon" href="boid-logo.png" />
   </head>
   <body>
+    <!-- start in the OS theme before the app loads, so dark mode users don't see a light flash -->
+    <script>
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark-mode');
+      }
+    </script>
     <app-root></app-root>
   </body>
 </html>
