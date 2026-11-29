@@ -45,4 +45,17 @@ describe('BoidSim', () => {
     expect(pixi.stage.addChild).toHaveBeenCalledTimes(100);
     expect(pixi.addTicker).toHaveBeenCalledTimes(1);
   });
+
+  it('stops setting up if destroyed while pixi is still starting', async () => {
+    const { Application } = await import('pixi.js');
+    Object.setPrototypeOf(pixi.app, Application.prototype);
+
+    const init = component.ngAfterViewInit();
+    component.ngOnDestroy();
+    await init;
+
+    expect(pixi.destroyApp).toHaveBeenCalled();
+    expect(pixi.stage.addChild).not.toHaveBeenCalled();
+    expect(pixi.addTicker).not.toHaveBeenCalled();
+  });
 });

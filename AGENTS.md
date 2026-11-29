@@ -1,6 +1,6 @@
 # Agents
 
-Boids flocking simulation built with Angular 21 (standalone components) and PixiJS.
+Boids flocking simulation built with Angular 22 (standalone components) and PixiJS.
 It's a public repo deployed to GitHub Pages. Keep changes simple and readable, and avoid adding dependencies or abstractions unless they're needed.
 
 ## Layout

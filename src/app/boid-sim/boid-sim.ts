@@ -15,6 +15,7 @@ const two_pi = Math.PI * 2;
 export class BoidSim implements AfterViewInit, OnDestroy {
   // only contains canvas element and manages boid service
   private app: Application | null = null;
+  private destroyed = false;
   @ViewChild('pixiCanvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
   private pixi = inject(PixiBoid);
 
@@ -22,11 +23,12 @@ export class BoidSim implements AfterViewInit, OnDestroy {
   async ngAfterViewInit() {
     const canvas = this.canvasRef.nativeElement;
     this.app = await this.pixi.getApp(canvas);
+    if (this.destroyed) return; // toggled off while pixi was starting
     if (!(this.app instanceof Application)) throw new Error('app is null');
     const app = this.app; // create a local copy so typescript knows is not null...
 
     const texture = await this.pixi.boid_img;
-    console.log(texture);
+    if (this.destroyed) return;
     const buffer = Math.max(this.app?.screen.width, this.app?.screen.height) / 10;
 
     // create boids
@@ -63,8 +65,7 @@ export class BoidSim implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    if (this.app) {
-      this.pixi.destroyApp();
-    }
+    this.destroyed = true;
+    void this.pixi.destroyApp();
   }
 }
