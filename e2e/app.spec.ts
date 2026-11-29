@@ -59,7 +59,7 @@ test.describe('Boids app', () => {
   // colours from src/styles.css
   const light = { bg: 'rgb(255, 249, 238)', surface: 'rgb(255, 255, 255)' };
   const dark = {
-    canvas: 'rgb(146, 167, 197)',
+    bg: 'rgb(7, 17, 31)',
     surface: 'rgb(16, 32, 59)',
     text: 'rgb(237, 244, 255)',
     link: 'rgb(255, 209, 102)',
@@ -69,13 +69,19 @@ test.describe('Boids app', () => {
   test('dark mode applies to the sim canvas while it is showing', async ({ page }) => {
     await page.getByRole('button', { name: 'Toggle Sim' }).click();
     const canvas = page.locator('app-boid-sim canvas');
-    await expect(canvas).toHaveCSS('background-color', light.bg);
+    const body = page.locator('body');
+    // the canvas is see-through, so the sim sits on the normal page background
+    await expect(canvas).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(body).toHaveCSS('background-color', light.bg);
+    await expect(canvas).toHaveCSS('filter', 'none');
 
     await page.getByRole('button', { name: 'Dark Mode' }).click();
-    await expect(canvas).toHaveCSS('background-color', dark.canvas);
+    await expect(body).toHaveCSS('background-color', dark.bg);
+    await expect(canvas).toHaveCSS('filter', 'invert(1)');
 
     await page.getByRole('button', { name: 'Dark Mode' }).click();
-    await expect(canvas).toHaveCSS('background-color', light.bg);
+    await expect(body).toHaveCSS('background-color', light.bg);
+    await expect(canvas).toHaveCSS('filter', 'none');
   });
 
   test('dark mode is kept when switching between landing and sim', async ({ page }) => {
@@ -83,7 +89,7 @@ test.describe('Boids app', () => {
     await page.getByRole('button', { name: 'Dark Mode' }).click();
 
     await toggle.click();
-    await expect(page.locator('app-boid-sim canvas')).toHaveCSS('background-color', dark.canvas);
+    await expect(page.locator('app-boid-sim canvas')).toHaveCSS('filter', 'invert(1)');
 
     await toggle.click();
     for (const item of await page.locator('app-landing .item').all()) {

@@ -32,7 +32,7 @@ body {
   --border: var(--theme-light-border);
   --button-bg: var(--theme-light-primary);
   --button-text: var(--theme-light-on-primary);
-  --canvas-bg: var(--theme-light-bg);
+  --boid-filter: none;
 
   color-scheme: light;
   background-color: var(--bg);
@@ -48,7 +48,8 @@ body.dark-mode {
   --border: var(--theme-dark-border);
   --button-bg: var(--theme-dark-primary);
   --button-text: var(--theme-dark-on-primary);
-  --canvas-bg: var(--theme-dark-muted);
+  /* the boid art is black, so flip it to light on the dark background */
+  --boid-filter: invert(1);
 
   color-scheme: dark;
 }
