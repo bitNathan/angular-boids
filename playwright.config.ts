@@ -1,6 +1,14 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
+ * Terminals inside the VS Code snap export GIO_MODULE_DIR pointing at the snap's own
+ * GLib modules. Playwright's WebKit (GLib-based) loads them and fails every navigation
+ * with "WebKit encountered an internal error". Launch WebKit without that variable.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const { GIO_MODULE_DIR, ...webkitEnv } = process.env;
+
+/**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
@@ -44,7 +52,7 @@ export default defineConfig({
 
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: { ...devices['Desktop Safari'], launchOptions: { env: webkitEnv } },
     },
 
     /* Test against mobile viewports. */
