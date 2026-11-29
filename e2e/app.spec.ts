@@ -114,4 +114,23 @@ test.describe('Boids app', () => {
     await expect(page.locator('app-landing .item p').first()).toHaveCSS('color', dark.text);
     await expect(page.locator('app-landing .item a').first()).toHaveCSS('color', dark.link);
   });
+
+  for (const width of [1280, 375, 320]) {
+    test(`header fits and stays centred at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      const title = await page.getByRole('heading', { level: 1 }).boundingBox();
+      const header = await page.locator('.header-div').boundingBox();
+      expect(title && header).toBeTruthy();
+      const titleMid = title!.x + title!.width / 2;
+      const headerMid = header!.x + header!.width / 2;
+      expect(Math.abs(titleMid - headerMid)).toBeLessThan(2);
+
+      for (const name of ['Toggle Sim', 'Dark Mode']) {
+        const box = await page.getByRole('button', { name }).boundingBox();
+        expect(box!.width).toBeGreaterThanOrEqual(44);
+        expect(box!.height).toBeGreaterThanOrEqual(44);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+      }
+    });
+  }
 });
