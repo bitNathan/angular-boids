@@ -1,7 +1,9 @@
-/* Pixi draws with a transparent background, so this shows through and follows the theme */
+/* Pixi draws with a transparent background, so the page background shows
+   through. The filter must not get a background of its own, or it would be
+   inverted too. */
 canvas {
   display: block;
-  background-color: var(--canvas-bg);
+  filter: var(--boid-filter);
 }
 
 div.pixi-canv-wrap {
