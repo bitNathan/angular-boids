@@ -10,16 +10,11 @@ p {
 
 div.item {
   background-color: var(--surface);
+  /* the card is close to the page colour in both themes, so outline it */
+  border: 1px solid var(--border);
   border-radius: 15px;
+  padding: 0.5rem 1rem;
   text-align: center;
-}
-
-div.item p {
-  color: var(--surface-text);
-}
-
-div.item a {
-  color: var(--surface-link);
 }
 
 div.column-box {

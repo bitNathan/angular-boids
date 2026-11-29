@@ -60,10 +60,9 @@ test.describe('Boids app', () => {
   const light = { bg: 'rgb(255, 249, 238)', surface: 'rgb(255, 255, 255)' };
   const dark = {
     canvas: 'rgb(146, 167, 197)',
-    surface: 'rgb(104, 217, 232)',
+    surface: 'rgb(16, 32, 59)',
+    text: 'rgb(237, 244, 255)',
     link: 'rgb(255, 209, 102)',
-    surfaceText: 'rgb(27, 35, 24)',
-    surfaceLink: 'rgb(16, 32, 59)',
     buttonText: 'rgb(16, 32, 51)',
   };
 
@@ -109,7 +108,7 @@ test.describe('Boids app', () => {
       dark.buttonText,
     );
     await expect(page.locator('app-footer a').first()).toHaveCSS('color', dark.link);
-    await expect(page.locator('app-landing .item p').first()).toHaveCSS('color', dark.surfaceText);
-    await expect(page.locator('app-landing .item a').first()).toHaveCSS('color', dark.surfaceLink);
+    await expect(page.locator('app-landing .item p').first()).toHaveCSS('color', dark.text);
+    await expect(page.locator('app-landing .item a').first()).toHaveCSS('color', dark.link);
   });
 });

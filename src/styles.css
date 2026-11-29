@@ -29,8 +29,7 @@ body {
   --link: var(--theme-light-accent);
   --rule: var(--theme-light-muted);
   --surface: var(--theme-light-surface);
-  --surface-text: var(--theme-light-text);
-  --surface-link: var(--theme-light-accent);
+  --border: var(--theme-light-border);
   --button-bg: var(--theme-light-primary);
   --button-text: var(--theme-light-on-primary);
   --canvas-bg: var(--theme-light-bg);
@@ -40,15 +39,13 @@ body {
   color: var(--text);
 }
 
-/* dark cards are light cyan, so they keep dark text */
 body.dark-mode {
   --bg: var(--theme-dark-bg);
   --text: var(--theme-dark-text);
   --link: var(--theme-dark-accent);
   --rule: var(--theme-dark-muted);
-  --surface: var(--theme-dark-secondary);
-  --surface-text: var(--theme-light-text);
-  --surface-link: var(--theme-dark-surface);
+  --surface: var(--theme-dark-surface);
+  --border: var(--theme-dark-border);
   --button-bg: var(--theme-dark-primary);
   --button-text: var(--theme-dark-on-primary);
   --canvas-bg: var(--theme-dark-muted);
