@@ -1,6 +1,7 @@
-canvas#pixiCanvas {
+/* Pixi draws with a transparent background, so this shows through and follows the theme */
+canvas {
   display: block;
-  background-color: var(--theme-light-bg);
+  background-color: var(--canvas-bg);
 }
 
 div.pixi-canv-wrap {

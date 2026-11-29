@@ -18,14 +18,11 @@ export class PixiBoid {
     this.ready ??= this.ngZone.runOutsideAngular(async () => {
       const app = new Application();
 
-      // TODO reset bg color when header button is pressed
-      let bg_color = '#fff9ee';
-      if (document.body.classList.contains('dark-mode')) bg_color = '#92a7c5';
-
       await app.init({
         canvas,
         resizeTo: canvas.parentElement ?? window,
-        backgroundColor: bg_color,
+        // transparent, so the canvas CSS background (and the theme) shows through
+        backgroundAlpha: 0,
       });
       this.app = app;
       return app;

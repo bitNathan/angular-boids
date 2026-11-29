@@ -14,15 +14,8 @@ export class Header {
     this.toggle_boids.emit();
   }
 
-  // TODO dont use big for loop to toggle dark mode? batching?
+  // theme colours are CSS variables keyed off this one class (see styles.css)
   toggle_dark() {
-    if (document.body.classList.contains('dark-mode'))
-      for (const el of document.querySelectorAll('*')) {
-        el.classList.remove('dark-mode');
-      }
-    else
-      for (const el of document.querySelectorAll('*')) {
-        el.classList.add('dark-mode');
-      }
+    document.body.classList.toggle('dark-mode');
   }
 }

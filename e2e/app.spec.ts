@@ -55,4 +55,40 @@ test.describe('Boids app', () => {
     await darkBtn.click();
     await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
   });
+
+  // colours from src/styles.css
+  const light = { bg: 'rgb(255, 249, 238)', surface: 'rgb(255, 255, 255)' };
+  const dark = { canvas: 'rgb(146, 167, 197)', surface: 'rgb(104, 217, 232)' };
+
+  test('dark mode applies to the sim canvas while it is showing', async ({ page }) => {
+    await page.getByRole('button', { name: 'Toggle Sim' }).click();
+    const canvas = page.locator('app-boid-sim canvas');
+    await expect(canvas).toHaveCSS('background-color', light.bg);
+
+    await page.getByRole('button', { name: 'Dark Mode' }).click();
+    await expect(canvas).toHaveCSS('background-color', dark.canvas);
+
+    await page.getByRole('button', { name: 'Dark Mode' }).click();
+    await expect(canvas).toHaveCSS('background-color', light.bg);
+  });
+
+  test('dark mode is kept when switching between landing and sim', async ({ page }) => {
+    const toggle = page.getByRole('button', { name: 'Toggle Sim' });
+    await page.getByRole('button', { name: 'Dark Mode' }).click();
+
+    await toggle.click();
+    await expect(page.locator('app-boid-sim canvas')).toHaveCSS('background-color', dark.canvas);
+
+    await toggle.click();
+    for (const item of await page.locator('app-landing .item').all()) {
+      await expect(item).toHaveCSS('background-color', dark.surface);
+    }
+
+    await page.getByRole('button', { name: 'Dark Mode' }).click();
+    await toggle.click();
+    await toggle.click();
+    for (const item of await page.locator('app-landing .item').all()) {
+      await expect(item).toHaveCSS('background-color', light.surface);
+    }
+  });
 });
